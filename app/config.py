@@ -25,8 +25,13 @@ class Settings(BaseSettings):
     database_url: str = "sqlite:///./careerpilot.db"
     storage_dir: str = "./storage"
 
+    # Approval security
     default_min_match_score: int = 70
     approval_token_ttl_hours: int = 48
+    app_base_url: str = "http://127.0.0.1:8000"
+    approval_recipient_email: str = "demo@careerpilot.local"
+    approval_auth_username: str = "admin"
+    approval_auth_password: str = "careerpilot-dev"
 
     # Providers (mock defaults — no paid API keys required)
     llm_provider: str = "mock"

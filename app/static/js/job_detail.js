@@ -110,5 +110,25 @@
     }
   });
 
+  const approvalBtn = document.getElementById("request-approval-btn");
+  if (approvalBtn) {
+    approvalBtn.addEventListener("click", async () => {
+      approvalBtn.disabled = true;
+      approvalBtn.textContent = "Sending...";
+      try {
+        const res = await fetch(`/api/jobs/${encodeURIComponent(jobId)}/request-approval`, { method: "POST" });
+        const data = await res.json();
+        if (!res.ok) {
+          showBanner(data.detail || "Could not send approval request.", true);
+          return;
+        }
+        showBanner(`Approval request #${data.id} queued (status: ${data.status}, snapshot #${data.snapshot_hash}).`);
+      } finally {
+        approvalBtn.disabled = false;
+        approvalBtn.textContent = "Send Approval Request Email";
+      }
+    });
+  }
+
   loadArtifacts();
 })();

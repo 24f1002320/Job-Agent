@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}Review Approval · {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="max-w-2xl mx-auto">
+  <div class="mb-4 rounded-xl bg-sky-50 border border-sky-200 px-4 py-3 text-xs text-sky-800">
+    <strong>Read-only preview:</strong> Opening this link from your email will <strong>never</strong> submit an application.
+    You must sign in and explicitly confirm using the buttons below.
+  </div>
+
+  {% if error %}
+  <div class="bg-white rounded-xl border border-rose-200 shadow-sm p-6">
+    <h1 class="text-lg font-bold text-rose-700 mb-2">Approval Link Unavailable</h1>
+    <p class="text-sm text-slate-700">{{ error }}</p>
+    <a href="/approvals" class="inline-block mt-4 text-sm font-semibold text-indigo-600 hover:text-indigo-700">&larr; Back to Approvals</a>
+  </div>
+  {% else %}
+  <div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 space-y-5">
+    <div>
+      <p class="text-xs font-semibold uppercase tracking-wide text-indigo-600">{{ job.company }}</p>
+      <h1 class="text-2xl font-bold text-slate-900 mt-0.5">{{ job.title }}</h1>
+      <p class="text-sm text-slate-500 mt-1">{{ job.location }}</p>
+    </div>
+
+    <div class="grid grid-cols-2 gap-3 text-xs bg-slate-50 border border-slate-200 rounded-lg p-3">
+      <div>
+        <span class="text-slate-500 block">Suitability Score</span>
+        <strong class="text-slate-900">{{ match.score_total ~ "/100" if match else "Not scored" }}</strong>
+      </div>
+      <div>
+        <span class="text-slate-500 block">Tailored Resume Version</span>
+        <strong class="text-slate-900">v{{ artifact.version if artifact else "N/A" }}</strong>
+      </div>
+      <div>
+        <span class="text-slate-500 block">Snapshot Hash</span>
+        <code class="text-slate-700">{{ req.snapshot_hash[:12] }}</code>
+      </div>
+      <div>
+        <span class="text-slate-500 block">Token Expires (UTC)</span>
+        <strong class="text-slate-900">{{ req.expires_at.strftime("%Y-%m-%d %H:%M") }}</strong>
+      </div>
+    </div>
+
+    {% if artifact %}
+    <div class="flex flex-wrap gap-2 text-xs">
+      <a href="/api/artifacts/{{ artifact.id }}/download/resume_pdf" class="px-3 py-1.5 rounded-lg border border-slate-300 text-indigo-600 font-semibold hover:bg-indigo-50">Download Resume PDF</a>
+      <a href="/api/artifacts/{{ artifact.id }}/download/resume_docx" class="px-3 py-1.5 rounded-lg border border-slate-300 text-indigo-600 font-semibold hover:bg-indigo-50">Download Resume DOCX</a>
+      <a href="/api/artifacts/{{ artifact.id }}/download/cover_letter_pdf" class="px-3 py-1.5 rounded-lg border border-slate-300 text-indigo-600 font-semibold hover:bg-indigo-50">Download Cover Letter PDF</a>
+    </div>
+    <div>
+      <h2 class="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-1.5">Cover Letter Preview</h2>
+      <pre class="text-xs text-slate-700 bg-slate-50 border border-slate-200 rounded-lg p-3 whitespace-pre-wrap max-h-56 overflow-auto">{{ artifact.cover_letter_text }}</pre>
+    </div>
+    {% endif %}
+
+    {% if session %}
+    <form method="post" action="/approvals/confirm" class="flex flex-wrap gap-3 pt-2 border-t border-slate-200">
+      <input type="hidden" name="token" value="{{ token }}" />
+      <input type="hidden" name="csrf_token" value="{{ session.csrf }}" />
+      <button type="submit" name="action" value="approve" class="px-5 py-2.5 rounded-lg bg-emerald-600 text-white text-sm font-semibold hover:bg-emerald-700">
+        Approve This Exact Version
+      </button>
+      <button type="submit" name="action" value="reject" class="px-5 py-2.5 rounded-lg bg-rose-600 text-white text-sm font-semibold hover:bg-rose-700">
+        Reject Job
+      </button>
+    </form>
+    {% else %}
+    <div class="pt-3 border-t border-slate-200">
+      <p class="text-xs text-slate-600 mb-2">Sign in to confirm your Approve or Reject decision.</p>
+      <a href="{{ login_redirect }}" class="inline-block px-4 py-2 rounded-lg bg-indigo-600 text-white text-sm font-semibold hover:bg-indigo-700">
+        Sign In to Confirm
+      </a>
+    </div>
+    {% endif %}
+  </div>
+  {% endif %}
+</div>
+{% endblock %}

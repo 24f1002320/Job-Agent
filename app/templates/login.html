@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}Sign In · {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="max-w-md mx-auto bg-white rounded-xl border border-slate-200 shadow-sm p-6 mt-8">
+  <h1 class="text-xl font-bold text-slate-900 mb-1">Sign In to Approve</h1>
+  <p class="text-xs text-slate-500 mb-5">
+    Explicit authentication is required before approving or rejecting any job application.
+  </p>
+
+  {% if error %}
+  <div class="mb-4 rounded-lg bg-rose-50 border border-rose-200 px-3 py-2 text-xs text-rose-700 font-medium">
+    {{ error }}
+  </div>
+  {% endif %}
+
+  <form method="post" action="/login" class="space-y-4">
+    <input type="hidden" name="next_url" value="{{ next_url }}" />
+    <div>
+      <label for="username" class="block text-xs font-medium text-slate-600 mb-1">Username</label>
+      <input id="username" name="username" type="text" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+    </div>
+    <div>
+      <label for="password" class="block text-xs font-medium text-slate-600 mb-1">Password</label>
+      <input id="password" name="password" type="password" required class="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm" />
+    </div>
+    <button type="submit" class="w-full rounded-lg bg-indigo-600 py-2 text-sm font-semibold text-white hover:bg-indigo-700">
+      Sign In
+    </button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}Approvals · {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
+  <div>
+    <h1 class="text-2xl font-bold tracking-tight text-slate-900">Approval Requests</h1>
+    <p class="text-sm text-slate-500 mt-1">
+      Single-use, expiring approval requests sent via <strong>{{ email_provider }}</strong>.
+    </p>
+  </div>
+  <div class="text-xs">
+    {% if session %}
+    <form method="post" action="/logout" class="inline-flex items-center gap-2">
+      <span class="text-slate-600">Signed in as <strong>{{ session.u }}</strong></span>
+      <button type="submit" class="px-3 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-50 font-semibold">Sign out</button>
+    </form>
+    {% else %}
+    <a href="/login?next=/approvals" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-semibold hover:bg-indigo-700">Sign in</a>
+    {% endif %}
+  </div>
+</div>
+
+<section class="bg-white rounded-xl border border-slate-200 shadow-sm overflow-hidden">
+  <div class="overflow-x-auto">
+    <table class="min-w-full divide-y divide-slate-200 text-sm">
+      <thead class="bg-slate-50 text-xs font-semibold uppercase tracking-wide text-slate-500">
+        <tr>
+          <th class="px-4 py-3 text-left">ID</th>
+          <th class="px-4 py-3 text-left">Job</th>
+          <th class="px-4 py-3 text-left">Snapshot Hash</th>
+          <th class="px-4 py-3 text-left">Status</th>
+          <th class="px-4 py-3 text-left">Expires (UTC)</th>
+        </tr>
+      </thead>
+      <tbody class="divide-y divide-slate-100">
+        {% for r in requests %}
+        {% set job = jobs_map.get(r.job_id) %}
+        <tr>
+          <td class="px-4 py-3 text-xs font-mono text-slate-500">#{{ r.id }}</td>
+          <td class="px-4 py-3">
+            {% if job %}
+            <a href="/jobs/{{ job.id }}" class="font-semibold text-indigo-600 hover:text-indigo-700">{{ job.title }}</a>
+            <span class="block text-xs text-slate-500">{{ job.company }}</span>
+            {% else %}
+            Job #{{ r.job_id }}
+            {% endif %}
+          </td>
+          <td class="px-4 py-3 font-mono text-xs text-slate-600">{{ r.snapshot_hash[:12] }}</td>
+          <td class="px-4 py-3 text-xs font-semibold">{{ r.status }}</td>
+          <td class="px-4 py-3 text-xs text-slate-500">{{ r.expires_at.strftime("%Y-%m-%d %H:%M") }}</td>
+        </tr>
+        {% else %}
+        <tr>
+          <td colspan="5" class="px-4 py-10 text-center text-slate-400">
+            No approval requests sent yet. Generate a tailored resume on any job detail page to send one.
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
