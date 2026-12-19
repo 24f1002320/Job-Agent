@@ -8,7 +8,7 @@ Every application requires explicit, deterministically verified user approval be
 - [x] **Phase 1:** Project foundation, SQLite/SQLAlchemy database, deterministic 10-state machine, and dashboard
 - [x] **Phase 2:** Resume upload (PDF/DOCX), local text extraction, structured profile generation, and editable profile page
 - [x] **Phase 3:** Job discovery (mock + authorized feed), deduplication, expiry filtering, eligibility checks, scoring, and APScheduler
-- [ ] Phase 4: Tailored resume & cover letter generation
+- [x] **Phase 4:** ATS-friendly tailored resume (DOCX/PDF) and cover letter generation, zero-fabrication checks, and version tracking
 - [ ] Phase 5: Gmail integration & secure approval workflow
 - [ ] Phase 6: Application submission & tracking
 - [ ] Phase 7: End-to-end testing, security hardening & deployment

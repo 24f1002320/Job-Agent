@@ -134,12 +134,29 @@
       {% endif %}
     </section>
 
-    <section class="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
-      <h2 class="text-base font-semibold text-slate-900 mb-2">Tailored Documents</h2>
-      <p class="text-xs text-slate-500">
-        ATS-friendly tailored resume &amp; cover letter generation arrives in Phase 4.
+    <section class="bg-white rounded-xl border border-slate-200 shadow-sm p-6" data-job-id="{{ job.id }}" id="tailored-section">
+      <div class="flex items-center justify-between gap-2 mb-3">
+        <h2 class="text-base font-semibold text-slate-900">Tailored Documents</h2>
+      </div>
+      <p class="text-xs text-slate-500 mb-3">
+        Generates an ATS-friendly resume (DOCX + PDF) and cover letter using only verified profile data — never invents skills.
       </p>
+      <button
+        id="tailor-btn"
+        type="button"
+        class="w-full rounded-lg bg-indigo-600 px-3 py-2 text-xs font-semibold text-white hover:bg-indigo-700 disabled:opacity-50 mb-4"
+      >
+        Generate Tailored Resume &amp; Cover Letter
+      </button>
+      <div id="tailor-banner" class="hidden mb-3 rounded-lg px-3 py-2 text-xs border"></div>
+      <div id="artifacts-list" class="space-y-3 text-xs">
+        <p class="text-slate-400">Loading document versions...</p>
+      </div>
     </section>
   </aside>
 </div>
+{% endblock %}
+
+{% block scripts %}
+<script src="/static/js/job_detail.js"></script>
 {% endblock %}
