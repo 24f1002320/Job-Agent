@@ -41,9 +41,18 @@ def create_app() -> FastAPI:
     application = FastAPI(
         title=settings.app_name,
         description="Human-in-the-loop AI job application assistant.",
-        version="0.6.0",
+        version="1.0.0",
         lifespan=lifespan,
     )
+
+    @application.middleware("http")
+    async def _security_headers(request, call_next):
+        response = await call_next(request)
+        response.headers["X-Content-Type-Options"] = "nosniff"
+        response.headers["X-Frame-Options"] = "DENY"
+        # Prevent approval URL tokens (?token=...) from leaking via Referer headers.
+        response.headers["Referrer-Policy"] = "no-referrer"
+        return response
 
     if STATIC_DIR.exists():
         application.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")

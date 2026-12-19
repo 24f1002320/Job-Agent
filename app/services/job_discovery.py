@@ -187,6 +187,9 @@ def discover_jobs(
     for item in listings:
         if not item.company or not item.title or not item.application_url:
             continue
+        url_lower = item.application_url.strip().lower()
+        if not (url_lower.startswith("https://") or url_lower.startswith("http://")):
+            continue
 
         if item.expires_at is not None:
             exp = item.expires_at

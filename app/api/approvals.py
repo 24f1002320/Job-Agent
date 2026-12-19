@@ -93,6 +93,7 @@ def login_submit(
             status_code=401,
         )
 
+    settings = get_settings()
     cookie_val, _csrf = create_session_cookie_value(username)
     # Prevent open redirects: allow only relative local paths.
     safe_next = next_url if next_url.startswith("/") and not next_url.startswith("//") else "/approvals"
@@ -102,7 +103,7 @@ def login_submit(
         value=cookie_val,
         httponly=True,
         samesite="lax",
-        secure=False,  # Set True behind HTTPS in production (Phase 7)
+        secure=settings.app_env.lower() == "production",
     )
     return resp
 

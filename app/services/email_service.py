@@ -51,8 +51,17 @@ class EmailProvider(ABC):
 
 
 def _build_plain_and_html(payload: ApprovalEmailPayload) -> tuple[str, str]:
+    import html as html_lib
+
     score_str = f"{payload.suitability_score}/100" if payload.suitability_score is not None else "Not scored"
     version_str = f"v{payload.artifact_version}" if payload.artifact_version is not None else "N/A"
+    safe_company = html_lib.escape(payload.company)
+    safe_title = html_lib.escape(payload.job_title)
+    safe_app_url = html_lib.escape(payload.application_url, quote=True)
+    safe_review_url = html_lib.escape(payload.review_url, quote=True)
+    safe_hash = html_lib.escape(payload.artifact_hash_short)
+    safe_expires = html_lib.escape(payload.expires_at_iso)
+
     plain = (
         f"CareerPilot AI — Approval Required\n\n"
         f"Company: {payload.company}\n"
@@ -69,14 +78,14 @@ def _build_plain_and_html(payload: ApprovalEmailPayload) -> tuple[str, str]:
     html = f"""
     <div style="font-family:sans-serif;max-width:600px;margin:0 auto;color:#0f172a;">
       <h2>CareerPilot AI &mdash; Approval Required</h2>
-      <p><strong>Company:</strong> {payload.company}</p>
-      <p><strong>Position:</strong> {payload.job_title}</p>
+      <p><strong>Company:</strong> {safe_company}</p>
+      <p><strong>Position:</strong> {safe_title}</p>
       <p><strong>Suitability Score:</strong> {score_str}</p>
-      <p><strong>Tailored Resume Version:</strong> {version_str} (<code>#{payload.artifact_hash_short}</code>)</p>
-      <p><strong>Posting URL:</strong> <a href="{payload.application_url}">{payload.application_url}</a></p>
-      <p><strong>Expires At (UTC):</strong> {payload.expires_at_iso}</p>
+      <p><strong>Tailored Resume Version:</strong> {version_str} (<code>#{safe_hash}</code>)</p>
+      <p><strong>Posting URL:</strong> <a href="{safe_app_url}">{safe_app_url}</a></p>
+      <p><strong>Expires At (UTC):</strong> {safe_expires}</p>
       <p style="margin:24px 0;">
-        <a href="{payload.review_url}"
+        <a href="{safe_review_url}"
            style="background:#4f46e5;color:#fff;padding:10px 18px;border-radius:8px;text-decoration:none;font-weight:600;">
           Review &amp; Decide
         </a>
