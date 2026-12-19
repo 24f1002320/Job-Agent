@@ -6,7 +6,7 @@ Every application requires explicit, deterministically verified user approval be
 ## Current Status
 
 - [x] **Phase 1:** Project foundation, SQLite/SQLAlchemy database, deterministic 10-state machine, and dashboard
-- [ ] Phase 2: Resume upload & profile extraction
+- [x] **Phase 2:** Resume upload (PDF/DOCX), local text extraction, structured profile generation, and editable profile page
 - [ ] Phase 3: Job discovery & suitability scoring
 - [ ] Phase 4: Tailored resume & cover letter generation
 - [ ] Phase 5: Gmail integration & secure approval workflow
