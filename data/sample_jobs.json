@@ -1,0 +1,72 @@
+[
+  {
+    "external_id": "feed-101",
+    "source": "mock_feed",
+    "company": "Vertex Labs",
+    "title": "Python Backend Engineer",
+    "location": "Remote (India)",
+    "employment_type": "full_time",
+    "description": "Build scalable APIs with FastAPI, SQLAlchemy, SQL, and Pytest. Deploy clean services and collaborate with product teams.",
+    "requirements_text": "Python, FastAPI, SQL, SQLAlchemy, Git, Pytest, REST APIs",
+    "mandatory_requirements": ["Python", "SQL"],
+    "application_url": "https://careers.example.com/vertex/python-backend",
+    "days_ago_posted": 1,
+    "days_until_expiry": 30
+  },
+  {
+    "external_id": "feed-102",
+    "source": "mock_feed",
+    "company": "Vertex Labs",
+    "title": "Python Backend Engineer",
+    "location": "Remote (India)",
+    "employment_type": "full_time",
+    "description": "Duplicate listing to verify deduplication hash filtering.",
+    "requirements_text": "Python, FastAPI, SQL, SQLAlchemy, Git, Pytest",
+    "mandatory_requirements": ["Python", "SQL"],
+    "application_url": "https://careers.example.com/vertex/python-backend",
+    "days_ago_posted": 1,
+    "days_until_expiry": 30
+  },
+  {
+    "external_id": "feed-103",
+    "source": "mock_feed",
+    "company": "Solaris AI",
+    "title": "AI Application Engineer",
+    "location": "Bengaluru, Hybrid",
+    "employment_type": "full_time",
+    "description": "Create safe LLM-powered developer workflows using Python, FastAPI, and automated evaluation suites.",
+    "requirements_text": "Python, FastAPI, LLM, Pytest, Git, Docker",
+    "mandatory_requirements": ["Python"],
+    "application_url": "https://careers.example.com/solaris/ai-app-engineer",
+    "days_ago_posted": 2,
+    "days_until_expiry": 20
+  },
+  {
+    "external_id": "feed-104",
+    "source": "mock_feed",
+    "company": "Legacy Corp",
+    "title": "Expired Backend Role",
+    "location": "Remote",
+    "employment_type": "full_time",
+    "description": "This posting is already expired and should be skipped by discovery.",
+    "requirements_text": "Python, SQL",
+    "mandatory_requirements": ["Python"],
+    "application_url": "https://careers.example.com/legacy/expired-role",
+    "days_ago_posted": 60,
+    "days_until_expiry": -5
+  },
+  {
+    "external_id": "feed-105",
+    "source": "mock_feed",
+    "company": "Stratos Infrastructure",
+    "title": "Senior Platform Engineer",
+    "location": "Bengaluru, Onsite",
+    "employment_type": "full_time",
+    "description": "Lead Kubernetes clusters and multi-region AWS infrastructure with Python automation.",
+    "requirements_text": "Python, Kubernetes, AWS, Docker, Linux",
+    "mandatory_requirements": ["Kubernetes", "AWS", "5+ years Kubernetes"],
+    "application_url": "https://careers.example.com/stratos/senior-platform",
+    "days_ago_posted": 3,
+    "days_until_expiry": 15
+  }
+]

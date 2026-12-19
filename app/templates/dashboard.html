@@ -9,15 +9,31 @@
       Track discovered openings, suitability scores, approvals, and items requiring manual action.
     </p>
   </div>
-  <div class="flex items-center gap-2 text-xs">
+  <div class="flex flex-wrap items-center gap-2 text-xs">
     <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
       LLM: <strong>{{ llm_provider }}</strong>
     </span>
     <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-700 border border-slate-200">
       Email: <strong>{{ email_provider }}</strong>
     </span>
+    <button
+      id="run-discovery-btn"
+      type="button"
+      class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-semibold hover:bg-indigo-700 disabled:opacity-50"
+    >
+      Run Discovery
+    </button>
+    <button
+      id="rematch-btn"
+      type="button"
+      class="px-3 py-1.5 rounded-lg bg-white text-slate-700 border border-slate-300 font-semibold hover:bg-slate-50 disabled:opacity-50"
+    >
+      Re-score Matches
+    </button>
   </div>
 </div>
+
+<div id="discovery-banner" class="hidden mb-5 rounded-xl px-4 py-3 text-sm font-medium border"></div>
 
 <!-- Stats Cards -->
 <section class="grid grid-cols-2 lg:grid-cols-5 gap-4 mb-6" aria-label="Application summary">

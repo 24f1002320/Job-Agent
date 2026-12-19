@@ -147,6 +147,66 @@
     debounceTimer = setTimeout(loadJobs, 150);
   }
 
+  const discoveryBanner = document.getElementById("discovery-banner");
+  const runDiscoveryBtn = document.getElementById("run-discovery-btn");
+  const rematchBtn = document.getElementById("rematch-btn");
+
+  function showBanner(msg, isError = false) {
+    if (!discoveryBanner) return;
+    discoveryBanner.textContent = msg;
+    discoveryBanner.className = isError
+      ? "mb-5 rounded-xl px-4 py-3 text-sm font-medium border bg-rose-50 border-rose-200 text-rose-800"
+      : "mb-5 rounded-xl px-4 py-3 text-sm font-medium border bg-emerald-50 border-emerald-200 text-emerald-800";
+  }
+
+  if (runDiscoveryBtn) {
+    runDiscoveryBtn.addEventListener("click", async () => {
+      runDiscoveryBtn.disabled = true;
+      runDiscoveryBtn.textContent = "Discovering...";
+      try {
+        const res = await fetch("/api/discovery/run", { method: "POST" });
+        const data = await res.json();
+        if (!res.ok) {
+          showBanner(data.detail || "Discovery failed.", true);
+          return;
+        }
+        const d = data.discovery;
+        const m = data.matching;
+        showBanner(
+          `Discovery (${d.provider}): ${d.inserted} new, ${d.duplicates_skipped} duplicate(s) skipped, ${d.expired_skipped} expired skipped. Matched ${m.evaluated} job(s), shortlisted ${m.shortlisted}.`
+        );
+        await loadStats();
+        await loadJobs();
+      } finally {
+        runDiscoveryBtn.disabled = false;
+        runDiscoveryBtn.textContent = "Run Discovery";
+      }
+    });
+  }
+
+  if (rematchBtn) {
+    rematchBtn.addEventListener("click", async () => {
+      rematchBtn.disabled = true;
+      rematchBtn.textContent = "Scoring...";
+      try {
+        const res = await fetch("/api/jobs/match-all", { method: "POST" });
+        const m = await res.json();
+        if (!res.ok) {
+          showBanner(m.detail || "Re-scoring failed.", true);
+          return;
+        }
+        showBanner(
+          `Re-scored ${m.evaluated} job(s) against your profile (min score ${m.min_match_score}). Shortlisted ${m.shortlisted}.`
+        );
+        await loadStats();
+        await loadJobs();
+      } finally {
+        rematchBtn.disabled = false;
+        rematchBtn.textContent = "Re-score Matches";
+      }
+    });
+  }
+
   els.search.addEventListener("input", scheduleReload);
   els.state.addEventListener("change", loadJobs);
   els.minScore.addEventListener("input", scheduleReload);

@@ -28,9 +28,17 @@ class Settings(BaseSettings):
     default_min_match_score: int = 70
     approval_token_ttl_hours: int = 48
 
+    # Providers (mock defaults — no paid API keys required)
     llm_provider: str = "mock"
     email_provider: str = "console"
     submitter_mode: str = "mock"
+    job_source_provider: str = "mock"
+    mock_jobs_file: str = "./data/sample_jobs.json"
+    authorized_feed_url: str = ""
+
+    # Scheduler settings
+    scheduler_enabled: bool = False
+    discovery_interval_hours: int = 24
 
     llm_api_key: str = ""
     llm_model: str = ""
