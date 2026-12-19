@@ -7,7 +7,7 @@ from pathlib import Path
 from fastapi import FastAPI
 from fastapi.staticfiles import StaticFiles
 
-from app.api import approvals, artifacts, dashboard, discovery, jobs, profile
+from app.api import applications, approvals, artifacts, dashboard, discovery, jobs, profile
 from app.config import get_settings
 from app.database import SessionLocal, init_db
 from app.services.scheduler import start_scheduler, stop_scheduler
@@ -41,7 +41,7 @@ def create_app() -> FastAPI:
     application = FastAPI(
         title=settings.app_name,
         description="Human-in-the-loop AI job application assistant.",
-        version="0.5.0",
+        version="0.6.0",
         lifespan=lifespan,
     )
 
@@ -54,6 +54,7 @@ def create_app() -> FastAPI:
     application.include_router(discovery.router)
     application.include_router(artifacts.router)
     application.include_router(approvals.router)
+    application.include_router(applications.router)
     return application
 
 

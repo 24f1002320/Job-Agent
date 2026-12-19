@@ -130,5 +130,28 @@
     });
   }
 
+  const submitBtn = document.getElementById("submit-app-btn");
+  if (submitBtn) {
+    submitBtn.addEventListener("click", async () => {
+      submitBtn.disabled = true;
+      submitBtn.textContent = "Submitting...";
+      try {
+        const res = await fetch(`/api/jobs/${encodeURIComponent(jobId)}/submit`, { method: "POST" });
+        const data = await res.json();
+        if (!res.ok) {
+          showBanner(data.detail || "Submission blocked.", true);
+          return;
+        }
+        const detail = data.confirmation_id
+          ? `Confirmation ID: ${data.confirmation_id}`
+          : data.error_message || "Check job status.";
+        showBanner(`Submission status: ${data.status}. ${detail}`, data.status !== "APPLIED");
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Submit Approved Application";
+      }
+    });
+  }
+
   loadArtifacts();
 })();

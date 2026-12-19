@@ -10,7 +10,7 @@ Every application requires explicit, deterministically verified user approval be
 - [x] **Phase 3:** Job discovery (mock + authorized feed), deduplication, expiry filtering, eligibility checks, scoring, and APScheduler
 - [x] **Phase 4:** ATS-friendly tailored resume (DOCX/PDF) and cover letter generation, zero-fabrication checks, and version tracking
 - [x] **Phase 5:** Gmail OAuth provider, console mock outbox, single-use expiring hashed approval tokens, and authenticated CSRF-protected approval flow
-- [ ] Phase 6: Application submission & tracking
+- [x] **Phase 6:** Guarded application agent (mock, official API stub, Playwright stub), duplicate prevention, manual action handling, and evidence capture
 - [ ] Phase 7: End-to-end testing, security hardening & deployment
 
 ## Quick Start (Local Development)
