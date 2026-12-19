@@ -1,0 +1,42 @@
+# CareerPilot AI
+
+Production-oriented, human-in-the-loop AI job application assistant.
+Every application requires explicit, deterministically verified user approval before submission.
+
+## Current Status
+
+- [x] **Phase 1:** Project foundation, SQLite/SQLAlchemy database, deterministic 10-state machine, and dashboard
+- [ ] Phase 2: Resume upload & profile extraction
+- [ ] Phase 3: Job discovery & suitability scoring
+- [ ] Phase 4: Tailored resume & cover letter generation
+- [ ] Phase 5: Gmail integration & secure approval workflow
+- [ ] Phase 6: Application submission & tracking
+- [ ] Phase 7: End-to-end testing, security hardening & deployment
+
+## Quick Start (Local Development)
+
+No paid API credentials are required for local development (mock providers are enabled by default).
+
+```bash
+# 1. Create and activate a virtual environment
+python3 -m venv .venv
+source .venv/bin/activate
+
+# 2. Install Phase 1 dependencies
+pip install -r requirements.txt
+
+# 3. Copy environment template (optional; defaults already work locally)
+cp .env.example .env
+
+# 4. Run the application
+python3 main.py
+# or: uvicorn app.main:app --reload
+```
+
+Open `http://127.0.0.1:8000` in your browser to view the dashboard, or `http://127.0.0.1:8000/docs` for interactive OpenAPI documentation.
+
+## Running Tests
+
+```bash
+pytest -v
+```

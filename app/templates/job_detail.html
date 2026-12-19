@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+{% block title %}{{ job.title }} · {{ job.company }} · {{ app_name }}{% endblock %}
+
+{% block content %}
+<div class="mb-5">
+  <a href="/" class="text-sm font-medium text-indigo-600 hover:text-indigo-700">&larr; Back to Dashboard</a>
+</div>
+
+<div class="bg-white rounded-xl border border-slate-200 shadow-sm p-6 mb-6">
+  <div class="flex flex-col md:flex-row md:items-start md:justify-between gap-4">
+    <div>
+      <p class="text-sm font-semibold text-indigo-600">{{ job.company }}</p>
+      <h1 class="text-2xl font-bold text-slate-900 mt-0.5">{{ job.title }}</h1>
+      <div class="flex flex-wrap items-center gap-3 text-sm text-slate-500 mt-2">
+        <span>{{ job.location }}</span>
+        <span>&middot;</span>
+        <span>{{ job.employment_type.replace("_", " ").title() }}</span>
+        <span>&middot;</span>
+        <span>Source: {{ job.source }}</span>
+      </div>
+    </div>
+    <div class="flex items-center gap-3">
+      <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 text-slate-800 border border-slate-200">
+        {{ job.state }}
+      </span>
+      <a
+        href="{{ job.application_url }}"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white text-xs font-semibold hover:bg-indigo-700"
+      >
+        Open Posting
+      </a>
+    </div>
+  </div>
+</div>
+
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+  <!-- Main Description -->
+  <div class="lg:col-span-2 space-y-6">
+    {% if application and application.error_message %}
+    <div class="bg-rose-50 border border-rose-200 rounded-xl p-4">
+      <h2 class="text-sm font-semibold text-rose-800">Action / Error Notice</h2>
+      <p class="text-sm text-rose-700 mt-1">{{ application.error_message }}</p>
+    </div>
+    {% endif %}
+
+    {% if application and application.confirmation_id %}
+    <div class="bg-emerald-50 border border-emerald-200 rounded-xl p-4">
+      <h2 class="text-sm font-semibold text-emerald-800">Submission Confirmed</h2>
+      <p class="text-sm text-emerald-700 mt-1">
+        Confirmation ID: <strong>{{ application.confirmation_id }}</strong>
+      </p>
+      {% if application.confirmation_evidence %}
+      <p class="text-xs text-emerald-700 mt-1">{{ application.confirmation_evidence }}</p>
+      {% endif %}
+    </div>
+    {% endif %}
+
+    <section class="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
+      <h2 class="text-base font-semibold text-slate-900 mb-3">Job Description</h2>
+      <p class="text-sm text-slate-700 whitespace-pre-line leading-relaxed">{{ job.description }}</p>
+
+      <h3 class="text-sm font-semibold text-slate-900 mt-5 mb-2">Requirements</h3>
+      <p class="text-sm text-slate-700 whitespace-pre-line">{{ job.requirements_text }}</p>
+
+      {% if job.mandatory_requirements_json %}
+      <h3 class="text-sm font-semibold text-slate-900 mt-5 mb-2">Mandatory Eligibility</h3>
+      <ul class="list-disc list-inside text-sm text-slate-700 space-y-1">
+        {% for req in job.mandatory_requirements_json %}
+        <li>{{ req }}</li>
+        {% endfor %}
+      </ul>
+      {% endif %}
+    </section>
+
+    <section class="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
+      <h2 class="text-base font-semibold text-slate-900 mb-3">Audit Timeline</h2>
+      {% if audit_events %}
+      <ul class="space-y-3">
+        {% for event in audit_events %}
+        <li class="text-xs border-l-2 border-indigo-200 pl-3 py-0.5">
+          <div class="font-semibold text-slate-800">
+            {{ event.event_type }}
+            {% if event.from_state or event.to_state %}
+              ({{ event.from_state or "START" }} &rarr; {{ event.to_state }})
+            {% endif %}
+          </div>
+          <div class="text-slate-500 mt-0.5">
+            Actor: {{ event.actor }} &middot; {{ event.created_at.strftime("%Y-%m-%d %H:%M UTC") }}
+          </div>
+        </li>
+        {% endfor %}
+      </ul>
+      {% else %}
+      <p class="text-sm text-slate-400">No audit events recorded yet.</p>
+      {% endif %}
+    </section>
+  </div>
+
+  <!-- Match Sidebar -->
+  <aside class="space-y-6">
+    <section class="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
+      <h2 class="text-base font-semibold text-slate-900 mb-3">Suitability Match</h2>
+      {% if match %}
+      <div class="flex items-baseline gap-2 mb-3">
+        <span class="text-4xl font-bold text-indigo-600">{{ match.score_total }}</span>
+        <span class="text-sm text-slate-500">/ 100</span>
+      </div>
+      <p class="text-xs font-medium mb-4 {% if match.eligibility_passed %}text-emerald-700{% else %}text-rose-700{% endif %}">
+        {% if match.eligibility_passed %}Eligibility Passed{% else %}Eligibility Failed{% endif %}
+      </p>
+      <p class="text-sm text-slate-600 mb-4">{{ match.explanation }}</p>
+
+      <h3 class="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-2">Matching Skills</h3>
+      <div class="flex flex-wrap gap-1.5 mb-4">
+        {% for skill in match.matching_skills_json %}
+        <span class="px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200 text-xs">{{ skill }}</span>
+        {% else %}
+        <span class="text-xs text-slate-400">None listed</span>
+        {% endfor %}
+      </div>
+
+      <h3 class="text-xs font-semibold uppercase tracking-wide text-slate-500 mb-2">Missing Requirements</h3>
+      <div class="flex flex-wrap gap-1.5">
+        {% for skill in match.missing_skills_json %}
+        <span class="px-2 py-0.5 rounded bg-amber-50 text-amber-800 border border-amber-200 text-xs">{{ skill }}</span>
+        {% else %}
+        <span class="text-xs text-emerald-600">No gaps identified</span>
+        {% endfor %}
+      </div>
+      {% else %}
+      <p class="text-sm text-slate-400">Match evaluation not yet run (Phase 3).</p>
+      {% endif %}
+    </section>
+
+    <section class="bg-white rounded-xl border border-slate-200 shadow-sm p-6">
+      <h2 class="text-base font-semibold text-slate-900 mb-2">Tailored Documents</h2>
+      <p class="text-xs text-slate-500">
+        ATS-friendly tailored resume &amp; cover letter generation arrives in Phase 4.
+      </p>
+    </section>
+  </aside>
+</div>
+{% endblock %}
